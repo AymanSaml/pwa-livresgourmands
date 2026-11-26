@@ -1,0 +1,14 @@
+============================================================
+LIVRABLES ÉTAPE 03 — LivresGourmands.net
+Cours : Programmation Web avancée [420-WA6-AG]
+Binôme : Ayman Samlali (2537021) & El-Mehdi Mouftakhir (2537030)
+============================================================
+
+1. Lien Figma (Wireframes Mobile & Desktop) :
+https://www.figma.com/design/pGyiu5F9eZ7WgSlErDY7im/LivresGourmands.net---Wireframes?node-id=0-1&t=SzsmvKyH6BsPesob-1
+
+2. Lien Prototype Interactif (Figma Prototype — équivalent Adobe XD) :
+https://www.figma.com/proto/pGyiu5F9eZ7WgSlErDY7im/LivresGourmands.net---Wireframes?node-id=8-57&p=f&t=AMise0rf8Nvt6SMQ-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=8%3A57
+
+3. Lien Dépôt GitHub (Back-end + Front-end React connecté à l'API) :
+https://github.com/AymanSaml/pwa-livresgourmands

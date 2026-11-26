@@ -1,92 +1,96 @@
-# 📚 livresgourmands.net - API Backend (Étape 02)
+# LivresGourmands.net — Application E-Commerce Full-Stack
 
-
-## 📋 Présentation du projet
-
-Ce projet est l'API RESTful backend pour la boutique en ligne **livresgourmands.net**, spécialisée dans la vente de livres de cuisine. L'API permet la gestion complète d'un site e-commerce : catalogue de livres, paniers, commandes sécurisées (transactions SQL), gestion des utilisateurs avec authentification (JWT), avis, commentaires modérés, et listes de cadeaux.
-
-## 👥 Équipe et répartition des tâches
-
-- **Ayman Samlali** 
-- **El Mehdi Mouftakhir** 
-## 🛠️ Instructions d'installation et d'exécution (Local)
-
-### 1. Prérequis
-
-- Node.js installé
-- XAMPP 
-
-### 2. Base de données
-
-1. Allumez votre serveur MySQL via XAMPP.
-2. Ouvrez **phpMyAdmin**.
-3. Créez une nouvelle base de données nommée `livresgourmands_db`.
-4. Importez le fichier `database/schema.sql` fourni à la racine de ce dépôt pour créer toutes les tables.
-
-### 3. Configuration du Backend
-
-1. Ouvrez un terminal dans le dossier du projet.
-2. Installez les dépendances :
-   ```bash
-   npm install
-   ```
-3. _Note:_ La connexion MySQL est configurée dans `config/db.js`. Modifiez le port (ex: 3306, 3307 ou 8889) ou le mot de passe selon votre environnement (XAMPP/MAMP).
-4. Lancez le serveur en mode développement (Nodemon) :
-   ```bash
-   npm run dev
-   ```
-5. L'API sera accessible sur : `http://localhost:3000`
+> **Cours** : Programmation Web avancée `[420-WA6-AG]` — Institut Grasset  
+> **Enseignante** : Kahina Tamazouzt  
+> **Session** : Automne 2026  
+> **Binôme** : Ayman Samlali (2537021) & El-Mehdi Mouftakhir (2537030)
 
 ---
 
-## 🚀 Endpoints disponibles et documentation
+## Présentation du projet
 
-_(⚠️ Les routes marquées d'un cadenas 🔒 nécessitent un Token JWT dans l'en-tête `Authorization: Bearer <token>`)_
+**LivresGourmands.net** est une plateforme e-commerce dédiée à la vente de livres culinaires (pâtisserie, boulangerie, cuisine du monde, cuisine végétarienne, etc.).
 
-### Authentification & Utilisateurs
-
-- `POST /api/auth/login` : Connexion et récupération du JWT.
-- `POST /api/users` : Inscription d'un nouvel utilisateur (Mot de passe haché avec bcrypt).
-- `GET /api/users` : Liste des utilisateurs.
-- `PUT /api/users/:id` : 🔒 Modifier son profil.
-- `DELETE /api/users/:id` : 🔒 Supprimer un compte.
-
-### Catalogue (Catégories & Ouvrages)
-
-- `GET /api/categories` : Liste des catégories.
-- `POST /api/categories` : 🔒 Créer une catégorie (Éditeur/Gestionnaire).
-- `GET /api/ouvrages` : Liste des livres (Règle métier : n'affiche que ceux avec `stock > 0`).
-- `POST /api/ouvrages` : 🔒 Ajouter un livre au catalogue.
-
-### Paniers & Commandes
-
-- `GET /api/panier` : 🔒 Voir son panier actif.
-- `POST /api/panier/items` : 🔒 Ajouter un livre à son panier.
-- `POST /api/commandes` : 🔒 Valider le panier. **(Exécute une transaction SQL, décrémente le stock et renvoie une URL de paiement).**
-
-### Interactions (Avis & Commentaires)
-
-- `POST /api/ouvrages/:id/avis` : 🔒 Laisser une note de 1 à 5. (Règle métier : le client doit avoir acheté le livre).
-- `POST /api/ouvrages/:id/commentaires` : 🔒 Soumettre un texte. (Règle métier : `valide=false` par défaut).
-- `PUT /api/commentaires/:id/valider` : 🔒 Approuver un commentaire (Seulement Rôle: Éditeur).
-
-### Listes de Cadeaux
-
-- `POST /api/listes` : 🔒 Créer une nouvelle liste (génère un `code_partage`).
-- `GET /api/listes/:code` : Consulter la liste de cadeaux d'un ami via son code secret.
+- **Étape 02 (Back-end)** : API REST Node.js / Express / MySQL avec authentification JWT, hachage bcrypt, contrôle des rôles (RBAC), transactions SQL et gestion des stocks.
+- **Étape 03 (Conception visuelle & Intégration Front-end / Back-end)** : Application React + Bootstrap 5 connectée à l'API via Axios, panier dynamique (Context API + `localStorage`), Dashboard Administrateur protégé (CRUD ouvrages, suivi commandes, gestion utilisateurs), et dossier de conception UX/UI.
 
 ---
 
-## Exemple de requête (Postman / cURL)
+## Architecture du dépôt
 
-**Exemple : Ajouter un livre au panier (POST)**
-
-```json
-// URL: http://localhost:3000/api/panier/items
-// Header: Authorization: Bearer eyJhbGci...
-// Body (JSON):
-{
-  "ouvrage_id": 1,
-  "quantite": 2
-}
+```text
+pwa-livresgourmands/
+├── backend/                 # API REST Node.js / Express / MySQL
+│   ├── config/              # Connexion MySQL (db.js)
+│   ├── image/               # Images locales des ouvrages servies sur /image
+│   ├── middlewares/         # Authentification JWT & vérification des rôles (RBAC)
+│   ├── routes/              # auth, users, categories, ouvrages, panier, commandes, commentaires, listes
+│   ├── server.js            # Point d'entrée de l'API Express (port 3000)
+│   ├── package.json
+│   └── .env.example         # Exemple de configuration environnement
+├── frontend/                # Application React + Bootstrap 5 (Vite)
+│   ├── index.html
+│   └── src/
+│       ├── api/             # Instance Axios + intercepteur JWT (axios.jsx)
+│       ├── assets/          # Charte graphique CSS responsive (stl.css)
+│       ├── components/      # NavBar.jsx, Footer.jsx, ProtectedRoute.jsx
+│       ├── context/         # AuthContext.jsx, CartContext.jsx (Context API + localStorage)
+│       ├── pages/           # Home.jsx, ProductDetail.jsx, Cart.jsx, AdminDashboard.jsx, Login.jsx, Register.jsx, GiftList.jsx
+│       └── routes/          # AppRouter.jsx (React Router DOM)
+├── sql/                     # Base de données
+│   └── schema.sql           # DDL complet (12 tables dont payments + image_url)
+├── docs/                    # Documentation & Conception UX/UI
+│   ├── dictionnaire_donnees.md
+│   ├── Dossier_Conception_LivresGourmands.pdf
+│   └── liens_livrables.txt
+├── .gitignore
+└── README.md
 ```
+
+---
+
+## Installation et lancement
+
+### 1. Base de données MySQL (XAMPP)
+1. Démarrez **MySQL** dans XAMPP (port `3307` ou `3306` selon votre configuration).
+2. Importez `sql/schema.sql` dans phpMyAdmin pour créer la base `livresgourmands_db` et ses tables.
+3. Dans `backend/`, copiez `.env.example` en `.env` et adaptez vos identifiants MySQL (`DB_PORT`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`).
+
+### 2. Lancer le Back-end (API Node.js / Express)
+```bash
+cd backend
+npm install
+npm run dev        # Démarre l'API sur http://localhost:3000
+```
+
+### 3. Lancer le Front-end (React + Vite)
+```bash
+cd frontend
+npm install
+npm run dev        # Démarre l'application sur http://localhost:5173
+```
+
+---
+
+## Comptes de démonstration (après `npm run seed`)
+
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| **Administrateur** | `admin@livresgourmands.net` | `Admin123!` |
+| **Client** | `client@livresgourmands.net` | `Client123!` |
+
+---
+
+## Principaux endpoints API utilisés par le Front-end
+
+| Méthode | Endpoint | Description | Accès |
+|---|---|---|---|
+| `POST` | `/api/auth/login` | Connexion et génération du token JWT | Public |
+| `POST` | `/api/users` | Inscription d'un nouvel utilisateur | Public |
+| `GET` | `/api/ouvrages` | Catalogue des ouvrages (`?all=true` inclut stock = 0) | Public |
+| `GET` | `/api/ouvrages/:id` | Fiche détaillée d'un ouvrage (avis + commentaires validés) | Public |
+| `POST` / `PUT` / `DELETE` | `/api/ouvrages` | CRUD complet des ouvrages (Dashboard Admin) | Admin |
+| `GET` | `/api/categories` | Liste des catégories culinaires | Public |
+| `POST` / `GET` | `/api/commandes` | Création de commande (transaction SQL) & consultation | Authentifié / Admin |
+| `PUT` | `/api/commandes/:id/statut` | Mise à jour du statut d'une commande | Admin |
+| `POST` / `GET` | `/api/listes` & `/api/listes/:code` | Création et consultation d'une liste de cadeaux | Authentifié / Public |

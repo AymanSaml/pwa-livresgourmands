@@ -9,6 +9,8 @@ const app = express();
 app.use(cors());
 // Permet de lire automatiquement le JSON envoyé dans les requêtes
 app.use(express.json());
+// Servir les images locales des ouvrages depuis le dossier backend/image
+app.use("/image", express.static("image"));
 
 // --- IMPORTATION DES ROUTES ---
 const usersRouter = require("./routes/users");
